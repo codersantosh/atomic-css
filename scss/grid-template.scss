@@ -4,6 +4,7 @@
 // Never linked as-is; a dynamic consumer transforms it and saves its own build.
 // See ARCHITECTURE.md § The template bundle.
 @use 'grid_base/template-placeholders' with ($template-mode: true);
+@use 'grid_base/reset';
 @use 'css-variable';
 
 /*Grid*/

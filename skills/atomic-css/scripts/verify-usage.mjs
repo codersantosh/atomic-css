@@ -176,13 +176,17 @@ for (const target of paths) {
 if (flags["check-bundle"]) {
   const file = flags["check-bundle"];
   if (!existsSync(file)) fail(file, 0, "bundle file not found");
-  else
+  else {
+    const state = { closer: null };
     readFileSync(file, "utf8")
       .split("\n")
-      .forEach((line, i) => {
+      .forEach((raw, i) => {
+        const line = strip(raw, state);
+        if (!line) return;
         if (line.includes("!important")) fail(file, i + 1, "!important found — shipped bundles are importance-free");
         if (line.includes("%%")) fail(file, i + 1, "%% template marker left unreplaced");
       });
+  }
 }
 
 // Inert is the default state, not an error — but it is the symptom of the #1

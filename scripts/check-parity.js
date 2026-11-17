@@ -76,6 +76,17 @@ for (const file of [minimal, max, template]) {
 // a `:where()` base layer). ARCHITECTURE.md § Layers and ordering states the
 // invariant; this is the check.
 const SCROLL_BEHAVIOUR = 'html';
+
+/* The one other documented element layer: the reset partial is wrapped in
+   %%RESET_START%%/%%RESET_END%% in every bundle. Its :where() selectors are
+   zero-specificity, so they cannot outrank a consumer's base layer. Only rules
+   inside that block are exempt; every other element selector still fails. */
+function resetRanges(file) {
+    const css = fs.readFileSync(file, 'utf8');
+    return [...css.matchAll(/\/\*\s*%%RESET_START%%\s*\*\/[\s\S]*?\/\*\s*%%RESET_END%%\s*\*\//g)]
+        .map((match) => [match.index, match.index + match[0].length]);
+}
+
 function specificity(selector) {
     const bare = selector.replace(/:where\([^)]*\)/g, '');
     const ids = (bare.match(/#[\w-]+/g) || []).length;
@@ -99,7 +110,12 @@ const DOCUMENTED_COMPOUNDS = new Set([
 const specificityProblems = [];
 for (const file of [minimal, max, template]) {
     const rel = path.relative(root, file);
+    const ranges = resetRanges(file);
     postcss.parse(fs.readFileSync(file, 'utf8')).walkRules((rule) => {
+        const offset = rule.source?.start?.offset ?? -1;
+        if (ranges.some(([start, end]) => offset >= start && offset < end)) {
+            return;
+        }
         for (const selector of rule.selector.split(',')) {
             const sel = selector.trim();
             const [ids, classes] = specificity(sel);
@@ -119,15 +135,16 @@ for (const file of [minimal, max, template]) {
 if (specificityProblems.length) {
     specificityProblems.forEach((p) => console.error(`  ${p}`));
     console.error(
-        `FAIL: the framework must ship no element rules beyond \`${SCROLL_BEHAVIOUR}\`, or a `
-        + 'consumer base layer written as bare element selectors loses its guarantee (ARCHITECTURE.md).'
+        `FAIL: the framework must ship no element rules beyond \`${SCROLL_BEHAVIOUR}\` and the `
+        + 'documented base reset, or a consumer base layer written as bare element selectors '
+        + 'loses its guarantee (ARCHITECTURE.md).'
     );
     process.exit(1);
 }
 
 console.log(
-    `ok  no element rules in any bundle except \`${SCROLL_BEHAVIOUR}\` — every selector carries a `
-    + 'class, so the consumer base layer needs no :where()'
+    `ok  no element rules in any bundle except \`${SCROLL_BEHAVIOUR}\` and the documented `
+    + 'zero-specificity base reset — every other selector carries a class'
 );
 
 if (orderProblems.length) {

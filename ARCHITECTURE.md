@@ -78,6 +78,12 @@ One line each. What a *consumer* must do is stated once in the skill; what is le
 .classes-of-atomic-css { display: flex%%IMPORTANT%%; }
 ```
 
+### The base reset
+
+`scss/grid_base/_reset.scss` is the framework's one document-level reset. Every shipped entry imports it first, so the base layer is emitted before the grid and utilities. Every selector is wrapped in `:where()`: the reset has zero specificity and the utilities, ATRC components and consumer rules override it. It is not a variant and not a consumer add-on; do not add a second reset. `scripts/check-parity.js` exempts only rules inside the marked reset block; every other element selector still fails the build.
+
+The hidden state is the reset's last rule, so a hidden image or video cannot be made visible by the media display rule above it. `svg` is deliberately outside the media rule so inline icons keep their own display. The template carries the same reset between `%%RESET_START%%` and `%%RESET_END%%`. A dynamic consumer strips `%%IMPORTANT%%` inside that block before replacing the remaining markers, so the reset stays normal in the important build while the utilities become important.
+
 ### Compiled layer order
 
 Grid → Utilities → Properties, marked with `/*Grid*/` `/*Utilities*/` `/*Properties*/` section comments (no inner space). Reordering silently changes which rule wins: `.at-stky` sets `position: sticky` while `.at-col-*` sets `position: relative`, and sticky wins only because Properties comes later — an architecture defect, and `check:parity` verifies the order on the compiled output. The template preserves it so consumer transforms can anchor on it.

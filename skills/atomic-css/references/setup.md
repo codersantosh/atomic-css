@@ -1,3 +1,7 @@
+## Base reset
+
+The framework ships one document-level base reset in every bundle. It uses zero-specificity `:where()` selectors, so the atomic utilities, the components and the site's own CSS override it. Do not add a second reset; a consumer that needs a different base should replace this layer, not duplicate it. The `[hidden]` rule is last so hidden media stays hidden; `svg` is left out of the media display rule so inline icons keep their own display.
+
 # Setup and integration
 
 Getting the **stylesheet** onto the page — separate from installing the skill itself (see `SKILL.md`). Look a name up in [`CLASS-REFERENCE.json`](../generated/CLASS-REFERENCE.json), which travels with this skill, before trusting a class.
