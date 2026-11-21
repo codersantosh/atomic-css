@@ -2122,6 +2122,8 @@ html {
   --at-z-idx: -1%%IMPORTANT%%;
   --at-l: 0%%IMPORTANT%%;
   --at-t: 0%%IMPORTANT%%;
+  width: 100%%%IMPORTANT%%;
+  height: 100%%%IMPORTANT%%;
   -o-object-fit: cover%%IMPORTANT%%;
      object-fit: cover%%IMPORTANT%%;
 }

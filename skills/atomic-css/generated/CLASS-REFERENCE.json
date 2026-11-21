@@ -10554,7 +10554,9 @@
       "bundle": "both",
       "breakpoint": null,
       "properties": [
-        "object-fit"
+        "height",
+        "object-fit",
+        "width"
       ],
       "reads": [],
       "seeds": [

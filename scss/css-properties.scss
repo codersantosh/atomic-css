@@ -129,6 +129,11 @@ html {
         --at-z-idx: -1;
         --at-l: 0;
         --at-t: 0;
+        // The layer fills the positioned root. Without an explicit size the
+        // replaced video keeps its intrinsic box and `object-fit` has no box
+        // to cover.
+        width: 100%;
+        height: 100%;
         object-fit: cover;
     }
 
