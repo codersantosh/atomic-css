@@ -7,6 +7,22 @@
 // Utilities for common `display` values
 //
 
+// A responsive show class (`at-lg-blk`) restores a block-level box by
+// default, but it must not erase the element's own structural display when
+// the same element is a flex/table/inline container. These combinations
+// have higher specificity than the show class and preserve the structural
+// value at every breakpoint.
+$display-utilities: (
+    "flx": flex,
+    "inl-flx": inline-flex,
+    "inl": inline,
+    "inl-blk": inline-block,
+    "blk": block,
+    "tbl": table,
+    "tbl-row": table-row,
+    "tbl-cel": table-cell,
+);
+
 @each $breakpoint in map.keys(variables.$grid-breakpoints) {
     @include breakpoints.media-breakpoint-up($breakpoint) {
         $infix: breakpoints.breakpoint-infix($breakpoint, variables.$grid-breakpoints);
@@ -45,6 +61,12 @@
 
         .at#{$infix}-inl-flx {
             display: inline-flex;
+        }
+
+        @each $utility, $display in $display-utilities {
+            .at#{$infix}-blk.at-#{$utility} {
+                display: $display;
+            }
         }
     }
 }
