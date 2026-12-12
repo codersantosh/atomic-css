@@ -24,6 +24,15 @@ Conflict between files: stop and report. Do not create a competing plan or resol
 3. `README.md` — the human entry point
 4. Planning → the human prompt (plan owner)
 
+## Fast path (quick start)
+
+| Change | Run |
+|---|---|
+| SCSS token/rule | `npm run dev && npm run docs && npm run build` (dev → docs → build: the generated `CLASS-REFERENCE` is part of the change, and `build` embeds `verify`) |
+| Docs/skill text | `npm run docs && npm run verify` |
+
+Downstream, ATRC mirrors the bundles (`copy:atomic-css` + `verify:atomic-mirror` in that repo). Release is owner-ordered: full `build` here, then the ATRC/plugin chain.
+
 ## Documentation standard
 
 These rules govern every document in this repository. Details live in the code.
