@@ -124,11 +124,10 @@ html {
 
     //Video background layer
     &-vid-bg {
-        // Seeded read: consumed by co-applied .at-pos/.at-z-idx
-        --at-pos: absolute;
-        --at-z-idx: -1;
-        --at-l: 0;
-        --at-t: 0;
+        position: absolute;
+        z-index: -1;
+        left: 0;
+        top: 0;
         // The layer fills the positioned root. Without an explicit size the
         // replaced video keeps its intrinsic box and `object-fit` has no box
         // to cover.
@@ -167,9 +166,8 @@ html {
 
         // Video element wrapper
         &-vid {
-            // Seeded read: consumed by co-applied .at-pos/.at-z-idx
-            --at-pos: relative;
-            --at-z-idx: 1;
+            position: relative;
+            z-index: 1;
         }
     }
 
@@ -210,9 +208,8 @@ html {
     //Overlay styles
 
     &-ovl {
-        // Seeded read: --at-pos/--at-z-idx for co-applied .at-pos/.at-z-idx
-        --at-pos: relative;
-        --at-z-idx: 2;
+        position: relative;
+        z-index: 2;
 
         &:after {
             content: '';
@@ -235,6 +232,45 @@ html {
             &:after {
                 background: var(--at-ovl, initial);
             }
+        }
+    }
+
+    //Block shape (top/bottom shape layers inside a block)
+    &-blk-shp {
+        position: relative;
+
+        > :not(.at-shp):not(.at-vid-bg):not(.at-z-idx) {
+            z-index: 2;
+            position: relative;
+        }
+    }
+
+    &-shp {
+        position: absolute;
+        left: 0;
+        z-index: 1;
+        color: var(--at-cl, currentColor);
+        fill: currentColor;
+
+        // Default width only; a configured shape width (.at-w) or instance
+        // CSS overrides it without needing higher specificity.
+        @at-root :where(.at-shp) {
+            width: 100%;
+        }
+
+        // The drawing fills the shape layer.
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        &-t {
+            top: 0;
+        }
+
+        &-b {
+            bottom: 0;
         }
     }
 
@@ -604,35 +640,6 @@ html {
     &-z-idx {
         // z-index: auto|number|initial|inherit;
         z-index: var(--at-z-idx, initial);
-    }
-
-    //Block shape (Html element section top bottom shape)
-    //wrapper
-    &-blk-shp {
-        // Seeded read: consumed by co-applied .at-pos
-        --at-pos: relative;
-
-        > :not(.at-shp):not(.at-z-idx) {
-            z-index: 2;
-            position: relative;
-        }
-    }
-
-    //Block Shape Element
-    &-shp {
-        // Seeded read: consumed by co-applied .at-pos/.at-w/.at-z-idx
-        --at-pos: absolute;
-        --at-w: 100%;
-        --at-l: 0;
-        --at-z-idx: 1;
-
-        &-t {
-            --at-t: 0;
-        }
-
-        &-b {
-            --at-b: 0;
-        }
     }
 
     //Sticky columns

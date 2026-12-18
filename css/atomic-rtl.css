@@ -2294,10 +2294,10 @@ html {
   height: 100%;
 }
 .at-vid-bg {
-  --at-pos: absolute;
-  --at-z-idx: -1;
-  --at-l: 0;
-  --at-t: 0;
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  top: 0;
   width: 100%;
   height: 100%;
   -o-object-fit: cover;
@@ -2319,8 +2319,8 @@ html {
   background-blend-mode: var(--at-bg-blend-mode, initial);
 }
 .at-bg-vid {
-  --at-pos: relative;
-  --at-z-idx: 1;
+  position: relative;
+  z-index: 1;
 }
 .at-bdr {
   border-color: var(--at-bdr-cl, initial);
@@ -2344,8 +2344,8 @@ html {
           mask-size: var(--at-msk-sz, initial);
 }
 .at-ovl {
-  --at-pos: relative;
-  --at-z-idx: 2;
+  position: relative;
+  z-index: 2;
 }
 .at-ovl:after {
   content: "";
@@ -2363,6 +2363,35 @@ html {
 }
 .at-ovl-grd:after {
   background: var(--at-ovl, initial);
+}
+.at-blk-shp {
+  position: relative;
+}
+.at-blk-shp > :not(.at-shp):not(.at-vid-bg):not(.at-z-idx) {
+  z-index: 2;
+  position: relative;
+}
+.at-shp {
+  position: absolute;
+  right: 0;
+  z-index: 1;
+  color: var(--at-cl, currentColor);
+  fill: currentColor;
+}
+:where(.at-shp) {
+  width: 100%;
+}
+
+.at-shp svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.at-shp-t {
+  top: 0;
+}
+.at-shp-b {
+  bottom: 0;
 }
 .at-pos {
   position: var(--at-pos, initial);
@@ -2518,25 +2547,6 @@ html {
 }
 .at-z-idx {
   z-index: var(--at-z-idx, initial);
-}
-.at-blk-shp {
-  --at-pos: relative;
-}
-.at-blk-shp > :not(.at-shp):not(.at-z-idx) {
-  z-index: 2;
-  position: relative;
-}
-.at-shp {
-  --at-pos: absolute;
-  --at-w: 100%;
-  --at-l: 0;
-  --at-z-idx: 1;
-}
-.at-shp-t {
-  --at-t: 0;
-}
-.at-shp-b {
-  --at-b: 0;
 }
 .at-stky {
   position: sticky;

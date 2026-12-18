@@ -102,7 +102,7 @@ const DOCUMENTED_COMPOUNDS = new Set([
     '.at-row *',
     '.at-no-gtr > .at-col',
     '.at-no-gtr > [class*=at-col-]',
-    '.at-blk-shp > :not(.at-shp):not(.at-z-idx)',
+    '.at-blk-shp > :not(.at-shp):not(.at-vid-bg):not(.at-z-idx)',
     '.at-ls li::marker',
     '.at-svg-wrp svg',
 ]);

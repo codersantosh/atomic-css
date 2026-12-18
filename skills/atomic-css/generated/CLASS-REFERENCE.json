@@ -15,17 +15,17 @@
     "variables": 93,
     "legendEntries": 319,
     "structuralClasses": 17,
-    "seedClasses": 7,
+    "seedClasses": 0,
     "importantClasses": 0,
     "gridClasses": 104,
     "flexClasses": 210,
     "displayClasses": 54,
     "propertyClasses": 55,
     "distinctProperties": 102,
-    "channelReaders": 165,
-    "channelSilent": 451,
-    "minimalChannelReaders": 165,
-    "minimalChannelSilent": 275
+    "channelReaders": 166,
+    "channelSilent": 450,
+    "minimalChannelReaders": 166,
+    "minimalChannelSilent": 274
   },
   "fifths": [
     {
@@ -1967,12 +1967,12 @@
       "kind": "structural",
       "bundle": "both",
       "breakpoint": null,
-      "properties": [],
-      "reads": [],
-      "seeds": [
-        "--at-pos",
-        "--at-z-idx"
+      "properties": [
+        "position",
+        "z-index"
       ],
+      "reads": [],
+      "seeds": [],
       "importance": "none",
       "tokens": [
         "bg",
@@ -2004,9 +2004,7 @@
         "z-index"
       ],
       "reads": [],
-      "seeds": [
-        "--at-pos"
-      ],
+      "seeds": [],
       "importance": "none",
       "tokens": [
         "blk",
@@ -9790,10 +9788,7 @@
       "reads": [
         "--at-trs"
       ],
-      "seeds": [
-        "--at-pos",
-        "--at-z-idx"
-      ],
+      "seeds": [],
       "importance": "none",
       "tokens": [
         "ovl"
@@ -10107,16 +10102,19 @@
       "bundle": "both",
       "breakpoint": null,
       "properties": [
+        "color",
+        "display",
+        "fill",
+        "height",
+        "left",
         "position",
+        "width",
         "z-index"
       ],
-      "reads": [],
-      "seeds": [
-        "--at-l",
-        "--at-pos",
-        "--at-w",
-        "--at-z-idx"
+      "reads": [
+        "--at-cl"
       ],
+      "seeds": [],
       "importance": "none",
       "tokens": [
         "shp"
@@ -10127,11 +10125,11 @@
       "kind": "structural",
       "bundle": "both",
       "breakpoint": null,
-      "properties": [],
-      "reads": [],
-      "seeds": [
-        "--at-b"
+      "properties": [
+        "bottom"
       ],
+      "reads": [],
+      "seeds": [],
       "importance": "none",
       "tokens": [
         "shp",
@@ -10143,11 +10141,11 @@
       "kind": "structural",
       "bundle": "both",
       "breakpoint": null,
-      "properties": [],
-      "reads": [],
-      "seeds": [
-        "--at-t"
+      "properties": [
+        "top"
       ],
+      "reads": [],
+      "seeds": [],
       "importance": "none",
       "tokens": [
         "shp",
@@ -10555,16 +10553,15 @@
       "breakpoint": null,
       "properties": [
         "height",
+        "left",
         "object-fit",
-        "width"
+        "position",
+        "top",
+        "width",
+        "z-index"
       ],
       "reads": [],
-      "seeds": [
-        "--at-l",
-        "--at-pos",
-        "--at-t",
-        "--at-z-idx"
-      ],
+      "seeds": [],
       "importance": "none",
       "tokens": [
         "vid",
@@ -11392,6 +11389,14 @@
           "legacy": null
         },
         {
+          "fallback": "currentColor",
+          "usedBy": [
+            "at-shp"
+          ],
+          "chain": false,
+          "legacy": null
+        },
+        {
           "fallback": "initial",
           "usedBy": [
             "at-cl"
@@ -11400,11 +11405,12 @@
           "legacy": null
         }
       ],
-      "fallback": "initial",
+      "fallback": "currentColor",
       "chain": false,
       "legacy": null,
       "readBy": [
         "at-cl",
+        "at-shp",
         "at-svg"
       ],
       "legacyName": false,

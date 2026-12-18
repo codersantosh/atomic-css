@@ -2294,10 +2294,10 @@ html {
   height: 100%%%IMPORTANT%%;
 }
 .at-vid-bg {
-  --at-pos: absolute%%IMPORTANT%%;
-  --at-z-idx: -1%%IMPORTANT%%;
-  --at-l: 0%%IMPORTANT%%;
-  --at-t: 0%%IMPORTANT%%;
+  position: absolute%%IMPORTANT%%;
+  z-index: -1%%IMPORTANT%%;
+  left: 0%%IMPORTANT%%;
+  top: 0%%IMPORTANT%%;
   width: 100%%%IMPORTANT%%;
   height: 100%%%IMPORTANT%%;
   -o-object-fit: cover%%IMPORTANT%%;
@@ -2319,8 +2319,8 @@ html {
   background-blend-mode: var(--at-bg-blend-mode, initial)%%IMPORTANT%%;
 }
 .at-bg-vid {
-  --at-pos: relative%%IMPORTANT%%;
-  --at-z-idx: 1%%IMPORTANT%%;
+  position: relative%%IMPORTANT%%;
+  z-index: 1%%IMPORTANT%%;
 }
 .at-bdr {
   border-color: var(--at-bdr-cl, initial)%%IMPORTANT%%;
@@ -2344,8 +2344,8 @@ html {
           mask-size: var(--at-msk-sz, initial)%%IMPORTANT%%;
 }
 .at-ovl {
-  --at-pos: relative%%IMPORTANT%%;
-  --at-z-idx: 2%%IMPORTANT%%;
+  position: relative%%IMPORTANT%%;
+  z-index: 2%%IMPORTANT%%;
 }
 .at-ovl:after {
   content: ""%%IMPORTANT%%;
@@ -2363,6 +2363,35 @@ html {
 }
 .at-ovl-grd:after {
   background: var(--at-ovl, initial)%%IMPORTANT%%;
+}
+.at-blk-shp {
+  position: relative%%IMPORTANT%%;
+}
+.at-blk-shp > :not(.at-shp):not(.at-vid-bg):not(.at-z-idx) {
+  z-index: 2%%IMPORTANT%%;
+  position: relative%%IMPORTANT%%;
+}
+.at-shp {
+  position: absolute%%IMPORTANT%%;
+  left: 0%%IMPORTANT%%;
+  z-index: 1%%IMPORTANT%%;
+  color: var(--at-cl, currentColor)%%IMPORTANT%%;
+  fill: currentColor%%IMPORTANT%%;
+}
+:where(.at-shp) {
+  width: 100%%%IMPORTANT%%;
+}
+
+.at-shp svg {
+  display: block%%IMPORTANT%%;
+  width: 100%%%IMPORTANT%%;
+  height: 100%%%IMPORTANT%%;
+}
+.at-shp-t {
+  top: 0%%IMPORTANT%%;
+}
+.at-shp-b {
+  bottom: 0%%IMPORTANT%%;
 }
 .at-pos {
   position: var(--at-pos, initial)%%IMPORTANT%%;
@@ -2518,25 +2547,6 @@ html {
 }
 .at-z-idx {
   z-index: var(--at-z-idx, initial)%%IMPORTANT%%;
-}
-.at-blk-shp {
-  --at-pos: relative%%IMPORTANT%%;
-}
-.at-blk-shp > :not(.at-shp):not(.at-z-idx) {
-  z-index: 2%%IMPORTANT%%;
-  position: relative%%IMPORTANT%%;
-}
-.at-shp {
-  --at-pos: absolute%%IMPORTANT%%;
-  --at-w: 100%%%IMPORTANT%%;
-  --at-l: 0%%IMPORTANT%%;
-  --at-z-idx: 1%%IMPORTANT%%;
-}
-.at-shp-t {
-  --at-t: 0%%IMPORTANT%%;
-}
-.at-shp-b {
-  --at-b: 0%%IMPORTANT%%;
 }
 .at-stky {
   position: sticky%%IMPORTANT%%;

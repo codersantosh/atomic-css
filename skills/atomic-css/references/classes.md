@@ -190,13 +190,13 @@ Framework-owned geometry, so a composition works with no consumer stylesheet. Th
 
 | Class | Does |
 | --- | --- |
-| `.at-ovl` + `.at-ovl-cl` / `.at-ovl-grd` | builds the `:after` layer, then paints it from `--at-ovl` |
-| `.at-blk-shp` + `.at-shp` + `.at-shp-t` / `.at-shp-b` | halves of a block |
+| `.at-ovl` + `.at-ovl-cl` / `.at-ovl-grd` | relative, z-index 2; builds the `:after` layer, then paints it from `--at-ovl` |
+| `.at-blk-shp` + `.at-shp` + `.at-shp-t` / `.at-shp-b` | relative container with content lifted above the absolute, full-width shape layer (top/bottom anchored) |
 | `.at-stky` | `position: sticky; top: 0` plus `align-self: flex-start` |
 | `.at-dropcap` | `float: left` on `::first-letter` — geometry only |
 | `.at-has-abs-wrp` + `.at-abs-el` | a positioning context and an absolutely filling child |
 | `.at-svg-wrp` | collapses the SVG line box; the SVG fills it and reads no channel |
-| `.at-bg-vid` + `.at-vid-bg` | video-as-background pair |
+| `.at-bg-vid` + `.at-vid-bg` | relative stacking root plus absolute full-size cover layer at z-index -1 |
 | `.at-vrt` + `.at-vrt-hdr` + `.at-vrt-conts` | fixed-width rail beside scrolling content |
 
 `-cl` and `-grd` are behaviourally identical; the name signals that `--at-ovl` should hold a gradient. `.at-vrt` sets **only** `gap`, so it needs `at-flx` on the same element.
@@ -211,26 +211,13 @@ Everywhere else a selector is one class — which is what makes "a utility alway
 | `.at-row *` | `box-sizing` applies to **every** descendant — a `*` box-sizing reset is redundant inside a row |
 | `.at-no-gtr > .at-col` | strips column padding — expected |
 | `.at-no-gtr > [class*=at-col-]` | strips padding from any class **containing** `at-col-` |
-| `.at-blk-shp > :not(.at-shp):not(.at-z-idx)` | a direct child carrying `at-z-idx` is **excluded** and paints wrong |
+| `.at-blk-shp > :not(.at-shp):not(.at-vid-bg):not(.at-z-idx)` | a direct child carrying `at-z-idx` is **excluded** and paints wrong |
 
 `check:parity` fails the build if a sixth appears.
 
-### Seeded reads (7)
+### No structural seeds
 
-These *declare* a variable so a co-applied utility picks it up. **A seed does nothing alone.**
-
-| Class | Seeds | Read by |
-| --- | --- | --- |
-| `.at-shp` | `--at-l` `--at-pos` `--at-w` `--at-z-idx` | `.at-pos` `.at-w` `.at-z-idx` |
-| `.at-shp-t` / `.at-shp-b` | `--at-t` / `--at-b` | `.at-pos` |
-| `.at-ovl` | `--at-pos` `--at-z-idx` | `.at-pos` `.at-z-idx` |
-| `.at-blk-shp` | `--at-pos` | `.at-pos` |
-| `.at-bg-vid` | `--at-pos` `--at-z-idx` | `.at-pos` `.at-z-idx` |
-| `.at-vid-bg` | `--at-l` `--at-t` `--at-pos` `--at-z-idx` | `.at-pos` `.at-z-idx` |
-
-```html
-<div class="at-shp at-w at-pos">sized and positioned by the seed</div>
-```
+Structural classes write their geometry directly; they do not seed `--at-*` variables for co-applied utilities. A configured shape property uses the normal utility class on the shape layer (`.at-shp.at-w` with `--at-w` set by instance CSS), and `.at-shp`'s default width is the zero-specificity `:where(.at-shp) { width: 100% }`.
 
 ## Variables (93 read by the bundles)
 

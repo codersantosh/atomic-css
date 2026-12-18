@@ -121,8 +121,9 @@ a lookup cannot return:
   [classes.md#infix-position-is-not-uniform](references/classes.md#infix-position-is-not-uniform).
 - **`2m3` is a fifth** (20%), not 2.5-of-3 —
   [classes.md#the-2m3-fifths-ladder](references/classes.md#the-2m3-fifths-ladder).
-- **Seeded reads** only declare a variable — they do nothing alone —
-  [classes.md#seeded-reads-7](references/classes.md#seeded-reads-7).
+- **No structural seeds** — structural classes write their own geometry; a
+  configured shape property uses the normal utility class on the shape layer
+  [classes.md#no-structural-seeds](references/classes.md#no-structural-seeds).
 - **A token needs a second writer.** One source, written once → the property;
   arms re-point the token and never restate it —
   [patterns.md](references/patterns.md#one-source-one-declaration-when-a-token-is-not-warranted).

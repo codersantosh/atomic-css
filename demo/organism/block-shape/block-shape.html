@@ -41,17 +41,13 @@
             --at-bg-sz: cover;
         }
 
-        /* `.at-blk-shp`, `.at-shp`, `.at-shp-t` and `.at-shp-b` shipped their own
-           geometry and their own seeded reads; this page used to repeat all four
-           verbatim. The `> *:not(.at-shp)` line was worse than a duplicate — it
-           re-added the z-index the bundle deliberately withholds from a direct
-           child carrying `at-z-idx`, so it undid the shipped rule. */
+        /* `.at-blk-shp`, `.at-shp`, `.at-shp-t` and `.at-shp-b` own their
+           geometry in the bundle; this page adds only its own z-index hook. */
         .at-z-top {
             /* No `!important`: nothing competes for this z-index. The bundle's
-               `.at-blk-shp > :not(.at-shp)` rule excludes an element carrying
-               `.at-shp`, and `--at-z-idx` is only seeded here, never read — this
-               element has no `.at-z-idx`. Equal specificity, and this <style>
-               follows the bundle link, so source order decides. */
+               `.at-blk-shp > :not(.at-shp):not(.at-vid-bg):not(.at-z-idx)` rule
+               excludes an element carrying `.at-shp`. Equal specificity, and this
+               <style> follows the bundle link, so source order decides. */
             z-index: 99;
         }
 
@@ -74,25 +70,25 @@
     <div class="at-ctnr at-p">
         <h4 class="at-m">Block Shape : Direction = Bottom (<code class="at-cl">.at-shp-b</code>), Type = Image</h4>
 
-        <div class="ab-m1 ab-8cw4c41 at-bg-img at-p at-flx at-gap at-blk-shp at-pos">
+        <div class="ab-m1 ab-8cw4c41 at-bg-img at-p at-flx at-gap at-blk-shp">
 
             <h1 class="ab-a1 at-txt ab-4vbwvw7">this is text</h1>
-            <img decoding="async" class="at-shp at-shp-b at-pos at-w at-h" src="../../img/wave-1.png" width=""
+            <img decoding="async" class="at-shp at-shp-b" src="../../img/wave-1.png" width=""
                 height="">
         </div>
 
         <h4 class="at-m">Block Shape : Direction = Top (<code class="at-cl">.at-shp-t</code>), Type = Image</h4>
 
-        <div class="ab-m1 ab-8cw4c41 at-bg-img at-p at-flx at-gap at-blk-shp at-pos"><img decoding="async"
-                class="at-shp at-shp-t at-pos at-w at-h" src="../../img/wave-2.png" width="" height="">
+        <div class="ab-m1 ab-8cw4c41 at-bg-img at-p at-flx at-gap at-blk-shp"><img decoding="async"
+                class="at-shp at-shp-t" src="../../img/wave-2.png" width="" height="">
             <h1 class="ab-a1 at-txt ab-4vbwvw7">this is text</h1>
         </div>
 
         <h4 class="at-m">Block Shape : Direction = Top (<code class="at-cl">.at-shp-t</code>), Type = Image, Flip =
             Vertically</h4>
 
-        <div class="ab-m1 ab-8cw4c41 at-bg-img at-p at-flx at-gap at-blk-shp at-pos"><img decoding="async"
-                class="at-shp-flip-vrt at-tf at-shp at-shp-t at-pos at-w at-h" src="../../img/wave-2.png" width=""
+        <div class="ab-m1 ab-8cw4c41 at-bg-img at-p at-flx at-gap at-blk-shp"><img decoding="async"
+                class="at-shp-flip-vrt at-tf at-shp at-shp-t" src="../../img/wave-2.png" width=""
                 height="">
             <h1 class="ab-a1 at-txt ab-4vbwvw7">this is text</h1>
         </div>
@@ -100,8 +96,8 @@
         <h4 class="at-m">Block Shape : Direction = Top (<code class="at-cl">.at-shp-t</code>), Type = Image, Flip =
             Horizontal</h4>
 
-        <div class="ab-m1 ab-8cw4c41 at-bg-img at-p at-flx at-gap at-blk-shp at-pos"><img decoding="async"
-                class="at-shp-flip-hor at-tf at-shp at-shp-t at-pos at-w at-h" src="../../img/wave-2.png" width=""
+        <div class="ab-m1 ab-8cw4c41 at-bg-img at-p at-flx at-gap at-blk-shp"><img decoding="async"
+                class="at-shp-flip-hor at-tf at-shp at-shp-t" src="../../img/wave-2.png" width=""
                 height="">
             <h1 class="ab-a1 at-txt ab-4vbwvw7">this is text</h1>
         </div>
@@ -109,15 +105,15 @@
         <h4 class="at-m">Block Shape : Direction = Bottom (<code class="at-cl">.at-shp-b</code>), Type = Image, Shape :
             Bring Shape Layer Front (<code class="at-cl">.at-z-top</code>)</h4>
 
-        <div class="ab-m1 ab-8cw4c41 at-bg-img at-p at-flx at-gap at-blk-shp at-pos"><img decoding="async"
-                class="at-shp at-z-top at-shp-b at-pos at-w at-h" src="../../img/wave-1.png" width="" height="">
+        <div class="ab-m1 ab-8cw4c41 at-bg-img at-p at-flx at-gap at-blk-shp"><img decoding="async"
+                class="at-shp at-z-top at-shp-b" src="../../img/wave-1.png" width="" height="">
             <h1 class="ab-a1 at-txt ab-4vbwvw7">this is text</h1>
         </div>
 
         <h4 class="at-m">Block Shape : Direction = Bottom (<code class="at-cl">.at-shp-b</code>), Type = SVG</h4>
 
-        <div class="ab-m1 ab-8cw4c41 at-bg-img at-p at-flx at-gap at-blk-shp at-pos">
-            <svg class="at-svg at-shp at-shp-b at-pos at-w at-h" xmlns="http://www.w3.org/2000/svg"
+        <div class="ab-m1 ab-8cw4c41 at-bg-img at-p at-flx at-gap at-blk-shp">
+            <svg class="at-svg at-shp at-shp-b" xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 1440 320">
                 <path fill="currentColor" fill-opacity="1"
                     d="M0,224L60,202.7C120,181,240,139,360,106.7C480,75,600,53,720,69.3C840,85,960,139,1080,144C1200,149,1320,107,1380,85.3L1440,64L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z" />
@@ -129,10 +125,10 @@
         <h4 class="at-m">Block Shape : Direction = top and Bottom (<code class="at-cl">.at-shp-b</code>), Type = SVG
         </h4>
 
-        <div class="ab-m1 ab-8cw4c41 at-bg-img at-p at-flx at-gap at-blk-shp at-pos">
-            <img decoding="async" class="at-shp at-shp-flip-hor at-shp-flip-vrt at-tf at-shp-t at-pos at-w at-h"
+        <div class="ab-m1 ab-8cw4c41 at-bg-img at-p at-flx at-gap at-blk-shp">
+            <img decoding="async" class="at-shp at-shp-flip-hor at-shp-flip-vrt at-tf at-shp-t"
                 src="../../img/wave-1.png" width="" height="">
-            <svg class="at-svg at-shp at-shp-b at-pos at-w at-h" xmlns="http://www.w3.org/2000/svg"
+            <svg class="at-svg at-shp at-shp-b" xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 1440 320">
                 <path fill="currentColor" fill-opacity="1"
                     d="M0,224L60,202.7C120,181,240,139,360,106.7C480,75,600,53,720,69.3C840,85,960,139,1080,144C1200,149,1320,107,1380,85.3L1440,64L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z" />

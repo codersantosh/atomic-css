@@ -86,7 +86,7 @@ Give the keyboard a way past the header (WCAG 2.4.1, Level A). The skip link is 
 .skip-link:focus { --at-skip-inset: 0; }
 ```
 
-- No `.at-*` classes: `.at-w`, `.at-h`, `.at-ovf` and friends are seeded reads — with nothing seeded they compute to `initial`, so that class list is an ordinary visible link, not a skip link.
+- No `.at-*` classes: `.at-w`, `.at-h`, `.at-ovf` and friends read `--at-*` variables — with nothing set they compute to `initial`, so that class list is an ordinary visible link, not a skip link.
 - `--at-skip-inset` is one private token because the `:focus` arm is a second writer; the resting value is the `var()` fallback.
 - `inset-inline-start`, not `left`: consumer CSS is not mirrored by the `-rtl` bundle.
 
@@ -149,7 +149,7 @@ Layer order is fixed: element resets → semantic tag defaults → identity defa
 - Name the token after the element, not the property — `--at-h1-fnt-sz`, never the shared `--at-fnt-sz` — so a theme change cannot reach anything it was not aimed at.
 - The class and its variable share the joined string: `bg`+`cl` → `.at-bg-cl` / `--at-bg-cl`.
 - Every segment in the framework's namespace must exist in the legend; tokens in your own namespace need no entry at all.
-- A relative `url()` in a seeded image token resolves against the bundle that reads it — use root-relative paths.
+- A relative `url()` in a variable-backed image token resolves against the bundle that reads it — use root-relative paths.
 - Keep z-index on a named scale, and give a repeated value a step on a named scale — the step in the class, the value in a digit-free variable; a number in a class name is a step, never a measurement:
 
 ```css
@@ -262,7 +262,7 @@ A component's own measurement is not a shared token: a button's internal 6px is 
 
 ## Which classes read a channel, and which do not
 
-Across the full 616-class inventory, 451 classes read **no** variable — every flex, align and display utility. 165 read at least one, and those are inert until you seed them. (The minimal bundle is 440 of those classes: 275 with no channel, the same 165 readers.) Check `reads[]` in the generated reference before assuming.
+Across the full 616-class inventory, 450 classes read **no** variable — every flex, align and display utility. 166 read at least one, and those are inert until you seed them. (The minimal bundle is 440 of those classes: 274 with no channel, the same 166 readers.) Check `reads[]` in the generated reference before assuming.
 
 ```css
 /* WRONG — three properties the framework already ships behind classes. */

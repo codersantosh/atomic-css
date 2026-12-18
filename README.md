@@ -54,10 +54,10 @@ These are raw properties, not channel seeds: a seed would set `--at-w` for the
 whole `img` subtree instead of sizing the image. For themeable image width, seed
 `--at-w` on a container class and put `.at-w` on the image.
 
-Structural helpers (`.at-ovl`, `.at-blk-shp`, `.at-shp`, `.at-vrt`, …) now use
-plain-CSS geometry and no longer publish `--at-*` values for their own layout;
-their seeded reads for co-applied utilities (`.at-pos`, `.at-w`, `.at-z-idx`) are
-unchanged.
+Structural helpers (`.at-ovl`, `.at-blk-shp`, `.at-shp`, `.at-vrt`, …) use
+plain-CSS geometry and do not publish or seed `--at-*` values for their own
+layout. A shape's default `width: 100%` is zero-specificity (`:where(.at-shp)`),
+so a configured width utility or instance rule overrides it normally.
 
 The framework also ships **no `:root` variables**: `--at-ctnr`, `--at-ctnr-min`
 and `--at-gtr` are consumed with built-in fallbacks, and a bare
